@@ -68,39 +68,65 @@ public static string TicketPrice(int age)
 }
 public static void Review02_IfElse()
 {
-            int Age = int.TryParse(Console.ReadLine(), out int b)?b:0;
-            if (Age >= 60)
+            while (true)
             {
-                Console.WriteLine($"年龄{Age}：票价{TicketPrice(Age)}");
-                //TicketPrice(Age);
+                try
+                {
+                    int Age = int.TryParse(Console.ReadLine(), out int b) ? b : 0;
+                    if (Age > 100 || Age <= 0)
+                    {
+                        throw new AgenumException("请输入0到100之间的年龄 ");
+                    }
+                    if (Age >= 60)
+                    {
+                        Console.WriteLine($"年龄{Age}：票价{TicketPrice(Age)}");
+                        break;
+                        //TicketPrice(Age);
+                    }
+                    else if (18 <= Age && Age <= 59)
+                    {
+                        Console.WriteLine($"年龄{Age}：票价{TicketPrice(Age)}");
+                        break;
+                        //TicketPrice(Age);
+                    }
+                    else if (12 <= Age && Age <= 17)
+                    {
+                        Console.WriteLine($"年龄{Age}：票价{TicketPrice(Age)}");
+                        break;
+                        //TicketPrice(Age);
+                    }
+                    else
+                    {
+                        Console.WriteLine($"年龄{Age}：票价{TicketPrice(Age)}");
+                        break;
+                        //TicketPrice(Age);
+                    }
+                }
+                catch (AgenumException message)
+                {
+                    Console.WriteLine(message);
+                }
+                Console.WriteLine("复习02：完成");
             }
-            else if (18<=Age&&Age<=59)
+        }
+        public class AgenumException : Exception 
+        {
+            public AgenumException(string message):base(message)
             {
-                Console.WriteLine($"年龄{Age}：票价{TicketPrice(Age)}");
-                //TicketPrice(Age);
-            }
-            else if(12 <= Age && Age <= 17)
-            {
-                Console.WriteLine($"年龄{Age}：票价{TicketPrice(Age)}");
-                //TicketPrice(Age);
-            }
-            else
-            {
-                Console.WriteLine($"年龄{Age}：票价{TicketPrice(Age)}");
-                //TicketPrice(Age);
-            }
-            Console.WriteLine("复习02：完成");
-}
 
-/// <summary>
-/// 复习3（对应第1周：循环）：奇数累加 + 乘法表一角
-/// 1. 用 for 循环算 1 到 100 之间所有奇数的和，输出结果（正确答案是 2500，自己算出来对一下）
-/// 2. 用嵌套循环打印九九乘法表的前 5 行（1x1 到 5x5），每行一排
-/// 提示1：判断奇数用 i % 2 == 1，% 是取余数
-/// 提示2：乘法表外层循环控制行 i，内层循环 j 从 1 到 i
-/// 提示3：内层用 Console.Write($"{j}x{i}={i * j}\t"); 每行结束 Console.WriteLine();
-/// </summary>
-public static void Review03_Loops()
+            }
+        }
+
+
+        /// <summary>
+        /// 复习3（对应第1周：循环）：奇数累加 + 乘法表一角
+        /// 1. 用 for 循环算 1 到 100 之间所有奇数的和，输出结果（正确答案是 2500，自己算出来对一下）
+        /// 2. 用嵌套循环打印九九乘法表的前 5 行（1x1 到 5x5），每行一排
+        /// 提示1：判断奇数用 i % 2 == 1，% 是取余数
+        /// 提示2：乘法表外层循环控制行 i，内层循环 j 从 1 到 i
+        /// 提示3：内层用 Console.Write($"{j}x{i}={i * j}\t"); 每行结束 Console.WriteLine();
+        /// </summary>
+        public static void Review03_Loops()
 {
             int Count = 0;
         for(int i = 1; i < 101; i++)
@@ -135,8 +161,30 @@ public static void Review03_Loops()
 /// </summary>
 public static void Review04_Methods()
 {
-// TODO: 在这里写你的实现，写完删掉下面这行占位
-Console.WriteLine("复习04：待完成");
+    Console.WriteLine("输入W,H的值");
+    double W = double.TryParse(Console.ReadLine(), out double b) ? b : 0;
+    double H = double.TryParse(Console.ReadLine(), out double a) ? a : 0;
+    Console.WriteLine($"矩形面积{RectangLeArea(W,H):F2}");
+    Console.WriteLine("输入year的值");
+    int Year = int.TryParse(Console.ReadLine(), out int c) ? c : 0;
+    IsLeapYear(Year);
+    Console.WriteLine("复习04：完成");
+}
+public static double RectangLeArea(double w,double h)
+{
+      double Area = w * h;
+      return Area;
+}
+public static void IsLeapYear(int year)
+{
+    if (year % 400 == 0 || (year % 4 == 0 && year % 100 != 0))
+    {
+      Console.WriteLine($"{year}是闰年");
+    }
+    else
+    {
+      Console.WriteLine($"{year}不是闰年");
+    }
 }
 
 /// <summary>

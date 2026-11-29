@@ -11,7 +11,7 @@ namespace HelloDotNetGuide
             #region Phase4Exercises（第四阶段练习题：接口、事件与存档）
 
             Phase4Exercises.Exercise01_EnumBasics();
-            //Phase4Exercises.Exercise02_EnumInGradeSystem();
+            Phase4Exercises.Exercise02_EnumInGradeSystem();
             //Phase4Exercises.Exercise03_StructScore();
             //Phase4Exercises.Exercise04_EnumSwitch();
             //Phase4Exercises.Exercise05_InterfaceBasics();
