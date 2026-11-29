@@ -12,7 +12,7 @@ namespace HelloDotNetGuide
 
             Phase4Exercises.Exercise01_EnumBasics();
             Phase4Exercises.Exercise02_EnumInGradeSystem();
-            //Phase4Exercises.Exercise03_StructScore();
+            Phase4Exercises.Exercise03_StructScore();
             //Phase4Exercises.Exercise04_EnumSwitch();
             //Phase4Exercises.Exercise05_InterfaceBasics();
             //Phase4Exercises.Exercise06_TwoClassesOneInterface();

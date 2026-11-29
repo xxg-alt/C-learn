@@ -155,7 +155,13 @@ namespace HelloDotNetGuide.CSharp语法
         /// </summary>
         public static void Exercise03_StructScore()
         {
-            // TODO: 在这里写你的实现，写完删掉下面这行占位
+            Score score = new Score(90,95,84);
+            Console.WriteLine($"{score.Average()}");
+            Score score2 = score;
+            score2.Math = 60;
+            Console.WriteLine($"{score.Math}");
+            Console.WriteLine($"{score.Average()}");
+            Console.WriteLine($"{score2.Average()}");
             Console.WriteLine("练习03：待完成");
         }
 
